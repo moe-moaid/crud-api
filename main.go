@@ -6,17 +6,17 @@ import (
 )
 
 type album struct {
-	ID     string 
-	Title  string 
-	Artist string 
-	Price  string 
+	ID     string `json:"id"`
+	Title  string `json:"title"`
+	Artist string `json:"artist"`
+	Price  string `json:"price"`
 }
 
 var albums = []album{
 	{ID: "album1", Title: "singing on mars", Artist: "Moe", Price: "22.99"},
 	{ID: "album1",Title: "singing on mars", Artist: "Moe", Price: "22.99"},
 	{ID: "album1", Title: "singing on mars", Artist: "Moe", Price: "22.99"},
-	{ID: "album1", Title: "singing on mars", Artist: "Moe", Price: "22.99"},
+	{ID: "album1", Title: "singing on mars", Artist: "Moe", Price: "52.76"},
 }
 
 func getAlbums(c *gin.Context) {
@@ -27,7 +27,7 @@ func main() {
 	r := gin.Default()
 
 	r.GET("/ping", func(c *gin.Context) {
-		c.(http.StatusOK,
+		c.IndentedJSON(http.StatusOK,
 			gin.H{
 			"message": "Pong",
 		})
