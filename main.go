@@ -3,7 +3,7 @@ package main
 import (
 	"net/http"
 	"github.com/gin-gonic/gin"
-	"fmt"
+	_"fmt"
 )
 
 type album struct {
@@ -26,19 +26,10 @@ func getAlbums(c *gin.Context) {
 
 func main() {
 	r := gin.Default()
-	type NewType struct{
-		Message string
-		Newthing int
-	}
-
-	v:= NewType{"testing message value", 69}
-
-	fmt.Println(v)
 
 	r.GET("/ping", func(c *gin.Context) {
-		c.JSON(http.StatusOK, NewType{
-			Message: "69",
-			Newthing: 69,
+		c.JSON(http.StatusOK, gin.H{
+			"Message": "Pong",
 		})
 	})
 
