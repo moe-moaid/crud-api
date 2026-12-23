@@ -3,20 +3,21 @@ package main
 import (
 	"net/http"
 	"github.com/gin-gonic/gin"
+	"fmt"
 )
 
 type album struct {
-	ID     string `json:"id"`
-	Title  string `json:"title"`
-	Artist string `json:"artist"`
-	Price  string `json:"price"`
+	ID       string `json:"id"`
+	UserName string `json:"userName"`
+	Email    string `json:"email"`
+	Age      float32 `json:"age"`
 }
 
 var albums = []album{
-	{ID: "album1", Title: "singing on mars", Artist: "Moe", Price: "22.99"},
-	{ID: "album1",Title: "singing on mars", Artist: "Moe", Price: "22.99"},
-	{ID: "album1", Title: "singing on mars", Artist: "Moe", Price: "22.99"},
-	{ID: "album1", Title: "singing on mars", Artist: "Moe", Price: "52.76"},
+	{ID: "1", UserName: "singing on mars", Email: "Moe", Age: 55},
+	{ID: "2", UserName: "singing on mars", Email: "Moe", Age: 32},
+	{ID: "3", UserName: "singing on mars", Email: "Moe", Age: 41},
+	{ID: "4", UserName: "singing on mars", Email: "Moe", Age: 24},
 }
 
 func getAlbums(c *gin.Context) {
@@ -25,11 +26,19 @@ func getAlbums(c *gin.Context) {
 
 func main() {
 	r := gin.Default()
+	type NewType struct{
+		Message string
+		Newthing int
+	}
+
+	v:= NewType{"testing message value", 69}
+
+	fmt.Println(v)
 
 	r.GET("/ping", func(c *gin.Context) {
-		c.IndentedJSON(http.StatusOK,
-			gin.H{
-			"message": "Pong",
+		c.JSON(http.StatusOK, NewType{
+			Message: "69",
+			Newthing: 69,
 		})
 	})
 
